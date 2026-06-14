@@ -208,6 +208,20 @@ body {
 .bento-item-4 { grid-column: span 2; grid-row: span 2; }
 .bento-item-5 { grid-column: span 1; grid-row: span 1; }
 .bento-item-6 { grid-column: span 1; grid-row: span 1; }
+.bento-item-wide { grid-column: span 3; grid-row: span 1; }
+
+@media (max-width: 1024px) {
+  .bento-item-wide {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .bento-item-2,
+  .bento-item-wide {
+    grid-column: span 1;
+  }
+}
 
 /* Tab Navigation */
 .tab-indicator {
@@ -429,4 +443,3 @@ body {
     opacity: 0;
   }
 }
-

@@ -1,75 +1,57 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
-import { Code, ExternalLink, Github, Terminal, Database, Layers, Sparkles, Zap } from 'lucide-react'
+import { Code, ExternalLink, Sparkles, Youtube, Zap } from 'lucide-react'
 import Card3D from './Card3D'
 import { useLanguage } from './LanguageContext'
 
 const projects = [
   {
     id: 1,
-    title: 'DeFi Gaming Platform',
-    titleZh: 'DeFi 游戏平台',
-    description: 'A blockchain-based gaming platform converting Web apps to DApps with React and Solidity.',
-    descriptionZh: '基于区块链的游戏平台，使用 React 和 Solidity 将 Web 应用转换为 DApp。',
-    tech: ['React', 'Solidity', 'Web3.js', 'Hardhat'],
-    size: 'bento-item-2',
-    icon: <Zap className="w-8 h-8" />,
-    demo: '#',
+    title: 'AveryHu.world',
+    titleZh: 'AveryHu.world',
+    kind: 'Personal Website',
+    kindZh: '个人网站',
+    description: 'My personal homepage and AI-product storytelling hub, bringing together background, projects, learning resources, and public-facing work.',
+    descriptionZh: '我的个人主页与 AI 产品叙事入口，集中展示背景、项目、学习资源和公开作品。',
+    highlights: ['Portfolio narrative', 'AI learning library', 'Motion-driven interface'],
+    highlightsZh: ['个人叙事展示', 'AI 学习资料库', '动态交互界面'],
+    tech: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Netlify'],
+    size: 'bento-item-wide',
+    icon: <Sparkles className="w-8 h-8" />,
+    url: 'https://averyhu.world',
+    domain: 'averyhu.world',
   },
   {
     id: 2,
-    title: 'Traffic Prediction AI',
-    titleZh: '交通预测 AI',
-    description: 'Graph Neural Network for traffic flow prediction using MXNet deep learning framework.',
-    descriptionZh: '使用 MXNet 深度学习框架进行交通流量预测的图神经网络。',
-    tech: ['Python', 'MXNet', 'GNN', 'TensorFlow'],
-    size: 'bento-item-1',
-    icon: <Layers className="w-8 h-8" />,
-    demo: '#',
+    title: 'OnlySubs',
+    titleZh: 'OnlySubs',
+    kind: 'Focused Content Feed',
+    kindZh: '专注订阅流',
+    description: 'A clean subscription workspace for YouTube and podcasts, with channel management, unread states, transcript extraction, and a quieter learning feed.',
+    descriptionZh: '一个聚合 YouTube 与播客订阅的干净工作台，支持频道管理、未读状态、文字稿提取和更安静的学习流。',
+    highlights: ['YouTube + podcast feeds', 'Transcript extraction', 'Supabase auth'],
+    highlightsZh: ['聚合视频与播客', '一键提取文字稿', '账号与订阅同步'],
+    tech: ['React', 'Vite', 'FastAPI', 'Supabase', 'Netlify'],
+    size: 'bento-item-wide',
+    icon: <Youtube className="w-8 h-8" />,
+    url: 'https://onlysubs.netlify.app',
+    domain: 'onlysubs.netlify.app',
   },
   {
     id: 3,
-    title: 'E-commerce Analytics',
-    titleZh: '电商数据分析',
-    description: 'Real-time data analytics dashboard for e-commerce platforms with ML-powered insights.',
-    descriptionZh: '为电商平台提供实时数据分析仪表板和 ML 驱动的洞察。',
-    tech: ['Next.js', 'TypeScript', 'PostgreSQL', 'Python'],
-    size: 'bento-item-3',
-    icon: <Database className="w-8 h-8" />,
-    demo: '#',
-  },
-  {
-    id: 4,
-    title: 'AI Chat Interface',
-    titleZh: 'AI 聊天界面',
-    description: 'Modern AI chat application with streaming responses and conversation history.',
-    descriptionZh: '具有流式响应和对话历史的现代 AI 聊天应用。',
-    tech: ['React', 'Node.js', 'WebSocket', 'OpenAI'],
-    size: 'bento-item-1',
-    icon: <Sparkles className="w-8 h-8" />,
-    demo: '#',
-  },
-  {
-    id: 5,
-    title: 'Portfolio v1',
-    titleZh: '作品集 v1',
-    description: 'My first personal portfolio website built with modern web technologies.',
-    descriptionZh: '使用现代 Web 技术构建的个人作品集网站。',
-    tech: ['HTML', 'CSS', 'JavaScript', 'GSAP'],
-    size: 'bento-item-1',
-    icon: <Code className="w-8 h-8" />,
-    demo: '#',
-  },
-  {
-    id: 6,
-    title: 'CLI Tools Collection',
-    titleZh: '命令行工具集',
-    description: 'Useful command-line utilities for development productivity.',
-    descriptionZh: '提高开发效率的实用命令行工具。',
-    tech: ['Node.js', 'TypeScript', 'Commander'],
-    size: 'bento-item-1',
-    icon: <Terminal className="w-8 h-8" />,
-    demo: '#',
+    title: 'Escape Alcohol Simulator',
+    titleZh: '逃酒模拟器',
+    kind: 'Interactive Mini-game',
+    kindZh: '互动模拟器',
+    description: 'A playable social-scenario game where choices, sobriety and face stats, achievements, and random outcomes turn escaping a drinking night into a simulation.',
+    descriptionZh: '一个酒局叙事小游戏，用多轮选择、清醒值、面子值、成就和随机事件，把“如何体面逃酒”做成可玩的社交模拟。',
+    highlights: ['Branching choices', 'Stats + achievements', 'Taro H5 / mini program'],
+    highlightsZh: ['多轮分支选择', '数值与成就系统', 'Taro H5 / 小程序'],
+    tech: ['React', 'Taro', 'TypeScript', 'Tailwind CSS', 'Netlify'],
+    size: 'bento-item-wide',
+    icon: <Zap className="w-8 h-8" />,
+    url: 'https://taojiu.netlify.app',
+    domain: 'taojiu.netlify.app',
   },
 ]
 
@@ -97,53 +79,78 @@ function ProjectCard({ project, index }) {
 
         {/* Background Gradient */}
         <div className="absolute top-0 right-0 w-32 h-32 bg-neon-cyan/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover:bg-neon-cyan/20 transition-colors duration-300" />
+        <div className="absolute bottom-0 left-1/3 w-40 h-40 bg-neon-purple/10 rounded-full blur-3xl translate-y-1/2 group-hover:bg-neon-purple/20 transition-colors duration-300" />
 
         <div className="relative z-10 h-full flex flex-col">
           {/* Icon & Title */}
           <div className="flex items-start justify-between mb-4">
-            <div className="p-3 rounded-xl bg-gradient-to-br from-neon-cyan/20 to-neon-cyan-dim/20 group-hover:from-neon-cyan/30 group-hover:to-neon-cyan-dim/30 transition-colors">
-              <div className="text-neon-cyan">
-                {project.icon}
+            <div className="flex items-center gap-3">
+              <div className="p-3 rounded-xl bg-gradient-to-br from-neon-cyan/20 to-neon-cyan-dim/20 group-hover:from-neon-cyan/30 group-hover:to-neon-cyan-dim/30 transition-colors">
+                <div className="text-neon-cyan">
+                  {project.icon}
+                </div>
               </div>
+              <span className="text-xs uppercase tracking-[0.18em] text-neon-cyan/80">
+                {language === 'en' ? project.kind : project.kindZh}
+              </span>
             </div>
-            <div className="flex gap-2">
-              <motion.a
-                href={project.demo}
-                className="p-2 rounded-lg bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-              >
-                <ExternalLink className="w-4 h-4" />
-              </motion.a>
-              <motion.a
-                href="#"
-                className="p-2 rounded-lg bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-              >
-                <Github className="w-4 h-4" />
-              </motion.a>
-            </div>
+            <motion.a
+              href={project.url}
+              target="_blank"
+              rel="noreferrer"
+              title={language === 'en' ? `Open ${project.title}` : `打开 ${project.titleZh}`}
+              aria-label={language === 'en' ? `Open ${project.title}` : `打开 ${project.titleZh}`}
+              className="p-2 rounded-lg bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+            >
+              <ExternalLink className="w-4 h-4" />
+            </motion.a>
           </div>
 
-          {/* Content */}
-          <h3 className="text-xl font-semibold text-white mb-2 group-hover:text-neon-cyan transition-colors">
-            {language === 'en' ? project.title : project.titleZh}
-          </h3>
-          <p className="text-gray-400 text-sm mb-4 flex-grow">
-            {language === 'en' ? project.description : project.descriptionZh}
-          </p>
+          <div className="grid gap-6 md:grid-cols-[minmax(0,1.4fr)_minmax(240px,0.8fr)] md:items-end">
+            <div>
+              {/* Content */}
+              <h3 className="text-2xl font-semibold text-white mb-3 group-hover:text-neon-cyan transition-colors">
+                {language === 'en' ? project.title : project.titleZh}
+              </h3>
+              <p className="text-gray-400 text-sm leading-relaxed mb-5 max-w-2xl">
+                {language === 'en' ? project.description : project.descriptionZh}
+              </p>
 
-          {/* Tech Stack */}
-          <div className="flex flex-wrap gap-2 mt-auto">
-            {project.tech.map((tech) => (
-              <span
-                key={tech}
-                className="px-2 py-1 text-xs rounded-md bg-white/5 border border-white/10 text-gray-300 group-hover:border-neon-cyan/30 group-hover:text-neon-cyan transition-colors"
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 text-sm text-neon-cyan hover:text-white transition-colors"
               >
-                {tech}
-              </span>
-            ))}
+                <Code className="w-4 h-4" />
+                {project.domain}
+              </a>
+            </div>
+
+            <div>
+              <div className="grid gap-2 mb-5">
+                {(language === 'en' ? project.highlights : project.highlightsZh).map((item) => (
+                  <div key={item} className="flex items-center gap-2 text-sm text-gray-300">
+                    <span className="h-1.5 w-1.5 rounded-full bg-neon-cyan shadow-[0_0_10px_rgba(6,182,212,0.9)]" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Tech Stack */}
+              <div className="flex flex-wrap gap-2">
+                {project.tech.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2 py-1 text-xs rounded-md bg-white/5 border border-white/10 text-gray-300 group-hover:border-neon-cyan/30 group-hover:text-neon-cyan transition-colors"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
 
@@ -164,8 +171,8 @@ export default function Projects() {
   const { language, t } = useLanguage()
 
   const subtitle = language === 'en'
-    ? 'A collection of projects exploring the intersection of AI, blockchain, and modern web development.'
-    : '探索 AI、区块链和现代 Web 开发交叉领域的项目集。'
+    ? 'Recent experiments shipped with vibe coding, from my own portfolio to focused content tools and playful simulations.'
+    : '近期用 Vibe Coding 做出的上线项目，从个人网站到内容订阅工具，再到互动模拟器。'
 
   return (
     <section className="min-h-screen py-24 px-6" id="projects">
